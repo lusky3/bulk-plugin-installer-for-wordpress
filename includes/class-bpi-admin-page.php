@@ -431,6 +431,8 @@ class BPIAdminPage {
                 ? __( 'Update', 'bulk-plugin-installer' )
                 : __( 'New Install', 'bulk-plugin-installer' ),
             'installed_version'    => $installed_version,
+            'file_path'            => $item['file_path'] ?? '',
+            'plugin_file'          => $installed_by_slug[ $slug ]['plugin_file'] ?? '',
             'update_type'          => $update_type,
             'compatible'           => $is_compatible,
             'compatibility_issues' => $item['compatibility_issues'] ?? array(),

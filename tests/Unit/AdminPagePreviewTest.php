@@ -156,6 +156,10 @@ class AdminPagePreviewTest extends TestCase {
         $this->assertNull( $plugin['installed_version'] );
         $this->assertTrue( $plugin['compatible'] );
         $this->assertTrue( $plugin['checked'] );
+        // The install request is built from the preview item, so it must
+        // carry the queued ZIP path (regression: #24).
+        $this->assertSame( '/tmp/my-plugin.zip', $plugin['file_path'] );
+        $this->assertSame( '', $plugin['plugin_file'] );
     }
 
     /**
@@ -202,6 +206,8 @@ class AdminPagePreviewTest extends TestCase {
         $this->assertSame( 'Update', $plugin['action_label'] );
         $this->assertSame( self::VERSION_100, $plugin['installed_version'] );
         $this->assertSame( 'major', $plugin['update_type'] );
+        $this->assertSame( '/tmp/my-plugin.zip', $plugin['file_path'] );
+        $this->assertSame( 'my-plugin/my-plugin.php', $plugin['plugin_file'] );
     }
 
     /**
